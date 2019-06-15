@@ -12,7 +12,7 @@ You will need to copy the config.yaml file to ~/.sagemaker to configure where th
 You either need edit `~/.sagemaker/config.yaml` to point to a directory that exists, or create `../../robo/container`. It is relative to where you run rl_deepracer_coach_robomaker.py from. The defautl is set to a folder a couple directories up.
 
 ## 3
-_Running as `sudo python` causes errors.
+_Running as `sudo python` causes errors._
 
 You can try using `sudo -E` to pass environment variables through to the command.
 
