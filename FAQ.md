@@ -15,3 +15,8 @@ You either need edit `~/.sagemaker/config.yaml` to point to a directory that exi
 _Running as `sudo python` causes errors.
 
 You can try using `sudo -E` to pass environment variables through to the command.
+
+## 4
+_Robomaker seems stuck_
+
+There have been manually entered IPs in the robomaker.env file for the crr0004/deepracer_robomaker container. I set the IP it to `http://172.18.0.1:9000` but if you start minio before the containers are started for the first time, that IP won't connect properly.
