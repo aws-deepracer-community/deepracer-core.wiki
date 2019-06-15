@@ -15,4 +15,4 @@
 |term_cond_max_episodes|100000|
 |term_cond_avg_score|100000|
 
-You can set the values in [rl_deepracer_coach_robomaker.py](https://github.com/crr0004/deepracer/blob/master/rl_coach/rl_deepracer_coach_robomaker.py), in the `hyperparameters` variable.
+You can set the values in [rl_deepracer_coach_robomaker.py](https://github.com/crr0004/deepracer/blob/master/rl_coach/rl_deepracer_coach_robomaker.py#L277), in the `hyperparameters` variable.
