@@ -15,7 +15,7 @@ Command Dump
 9. Rebuild sagemaker and robomaker images
 - Robomaker you can just run ` docker build -t crr0004/deepracer_robomaker:console -f Robomaker-kinetic-debug.docker ./`
 - Sagemaker requires you to rebuild `sagemaker_containers` which is just in the `sagemaker_container` folder, run `python setup.py sdist` and then copy the tar.gz out of the dist folder to the sagemaker-rl-tensorflow folder.
-- Then you can run `docker build --network host -t crr0004/sagemaker-rl-tensorflow:console --build-arg sagemaker_container=./sagemaker_containers-2.4.4.post2.tar.gz -f Sagemaker-rl.docker ./`
+- Then you can run `docker build -t crr0004/sagemaker-rl-tensorflow:console --build-arg sagemaker_container=./sagemaker_containers-2.4.4.post2.tar.gz -f Sagemaker-rl.docker ./`
 
 ```
 aws s3 --profile drrobomaker cp s3://deepracer-managed-resources-us-east-1/deepracer-simapp.tar.gz ./deepracer-simapp.tar.gz
