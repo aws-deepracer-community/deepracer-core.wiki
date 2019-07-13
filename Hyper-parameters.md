@@ -1,4 +1,4 @@
-To chnange the default hyper-parameters uncomment the fields that you wish to override and set their value in [rl_deepracer_coach_robomaker.py](https://github.com/crr0004/deepracer/blob/master/rl_coach/rl_deepracer_coach_robomaker.py#L109), in the `hyperparameters` variable.
+To change the default hyper-parameters uncomment the fields that you wish to override and set their value in [rl_deepracer_coach_robomaker.py](https://github.com/crr0004/deepracer/blob/master/rl_coach/rl_deepracer_coach_robomaker.py#L109), in the `hyperparameters` variable.
 
 The default values come from [sagemaker_graph_manager.py](https://github.com/crr0004/deepracer/blob/master/rl_coach/src/markov/sagemaker_graph_manager.py)
 
