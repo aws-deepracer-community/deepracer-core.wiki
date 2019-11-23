@@ -15,3 +15,21 @@ In `sagemaker-rl-container` folder, and this overrides a lot of what is going on
 - Sagmaker-rl-amd.docker - AMD GPU
 - Sagemaker-rl-nvidia.docker - NVIDIA GPU
 - Sagemaker-with-coachrl.docker - Local override of Intel Coach.
+
+# Intel Coach Override
+There is a docker build file to override the intel_coach version installed in the compute container. I have done this because intel_coach does lack some features and has some bugs which need fixing. Recently I have added correct tensorboard output for the clippedppo agent. To build this image, take the usual `_v1.1` images like `crr0004/sagemaker-rl-tensorflow:nvidia_v1.1`, and retag it to `crr0004/sagemaker-rl-tensorflow:coach0.11-cpu-py3`, with `docker tag crr0004/sagemaker-rl-tensorflow:nvidia_v1.1 crr0004/sagemaker-rl-tensorflow:coach0.11-cpu-py3`. Then run the build `docker build -f Sagemaker-with-coachrl.docker -t crr0004/sagemaker-rl-tensorflow:nvidia_coach_v1.1 .`, you will also need to include the needed tar images, below is an example command sequence.
+
+```
+# Currently this is only on my branch until it is stable enough for master
+git checkout crr_dev
+docker pull crr0004/sagemaker-rl-tensorflow:nvidia_v1.1
+docker tag crr0004/sagemaker-rl-tensorflow:nvidia_v1.1 crr0004/sagemaker-rl-tensorflow:coach0.11-cpu-py3
+(cd intel_coach; python3 setup.py sdist)
+cd sagemaker-rl-container
+cp ../intel_coach/dist/*.tar.gz ./
+docker build -f Sagemaker-with-coachrl.docker -t crr0004/sagemaker-rl-tensorflow:nvidia_coach_v1.1 .
+```
+
+I have also modified the default `rl_coach/src/markov/sagemaker_graph_manager.py` to have `vis_params.tensorboard=True` set. You can view tensorboard with a command like `tensorboard --logdir robo/container/`
+
+The Tensorboard will then look like this ![tensorboard preview](https://i.imgur.com/kCIEO2y.png)
