@@ -30,6 +30,8 @@ cp ../intel_coach/dist/*.tar.gz ./
 docker build -f Sagemaker-with-coachrl.docker -t crr0004/sagemaker-rl-tensorflow:nvidia_coach_v1.1 .
 ```
 
-I have also modified the default `rl_coach/src/markov/sagemaker_graph_manager.py` to have `vis_params.tensorboard=True` set. You can view tensorboard with a command like `tensorboard --logdir robo/container/`
+I have also modified the default `rl_coach/src/markov/sagemaker_graph_manager.py` to have `vis_params.tensorboard=True` set. Also remember to update the `rl_coach/rl_deepracer_coach_robomaker.py#L107` to use your updated image.
+
+You can view tensorboard with a command like `tensorboard --logdir robo/container/`.
 
 The Tensorboard will then look like this ![tensorboard preview](https://i.imgur.com/kCIEO2y.png)
