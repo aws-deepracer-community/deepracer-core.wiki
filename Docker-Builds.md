@@ -28,6 +28,8 @@ docker tag crr0004/sagemaker-rl-tensorflow:nvidia_v1.1 crr0004/sagemaker-rl-tens
 cd sagemaker-rl-container
 cp ../intel_coach/dist/*.tar.gz ./
 docker build -f Sagemaker-with-coachrl.docker -t crr0004/sagemaker-rl-tensorflow:nvidia_coach_v1.1 .
+# Oneliner from rl_coach
+(cd ../intel_coach/; python setup.py sdist; cp dist/*.tar.gz ../sagemaker-rl-container/); (cd ../sagemaker-rl-container/; docker build -f Sagemaker-with-coachrl.docker -t sagemaker-rl-tensorflow:coach .)
 ```
 
 I have also modified the default `rl_coach/src/markov/sagemaker_graph_manager.py` to have `vis_params.tensorboard=True` set. Also remember to update the `rl_coach/rl_deepracer_coach_robomaker.py#L107` to use your updated image.
